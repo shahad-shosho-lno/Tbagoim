@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تناغم</title>
+<meta name="claude:search" content="لعبة تناغم الجماعية: يختار اللاعبون بين خيارين في جولات متتالية ويخرج أصحاب الأقلية. غرف برمز مشترك بتصميم كحلي وبرتقالي. Arabic multiplayer minority elimination party game.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1437;--card:#16235a;--or:#ff7a1a;--tx:#fff;--mu:#aab4de;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 17px Tajawal,system-ui,sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:16px}
+h1{font-size:3rem;margin:8px 0;color:var(--or)}h2{margin:10px 0}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}
+input,select,button{font:inherit;width:100%;border-radius:14px;border:2px solid transparent;padding:12px;margin:6px 0}
+input,select{background:var(--bg);color:var(--tx);text-align:center;border-color:#35468c}
+button{background:var(--or);color:#0b1437;font-weight:800;cursor:pointer}
+button.alt{background:transparent;color:var(--or);border-color:var(--or)}
+.opt{min-height:110px;font-size:1.6rem}.opt.b{background:#fff}
+.opt.sel{border:6px solid #3ee6a0}.opt:disabled{opacity:.65;cursor:default}.opt.sel:disabled{opacity:1}
+.chip{display:inline-block;background:var(--bg);border-radius:99px;padding:4px 12px;margin:3px}
+.dead{opacity:.4;text-decoration:line-through}
+.mu{color:var(--mu)}.big{font-size:2.4rem;font-weight:800;color:var(--or)}
+</style>
+</head>
+<body>
+<main><h1>تناغم</h1><div id="app" class="card">جارٍ التحميل…</div></main>
+<script>
+const Q=`قهوة|شاي
+بحر|جبل
+صيف|شتاء
+ليل|نهار
+كبسة|مندي
+برجر|بيتزا
+آيفون|أندرويد
+كتاب|فيلم
+قطة|كلب
+سفر|راحة بالبيت
+شوكولاتة|فانيلا
+كرة قدم|ألعاب فيديو
+صحراء|غابة
+مكالمة|رسالة
+فطور|عشاء
+حلو|مالح
+المدينة|القرية
+المال|الوقت
+الطيران|الاختفاء
+الماضي|المستقبل
+تمر|كنافة
+سيارة رياضية|سيارة دفع رباعي
+أحمر|أزرق
+عصير برتقال|عصير مانجو
+مطر|ثلج
+صباحي|سهران
+شاورما|فلافل
+فريق|فردي
+طبخ|طلب من مطعم
+شهرة|خصوصية
+ذاكرة خارقة|تركيز خارق
+قراءة الأفكار|إيقاف الزمن
+بطاطس مقلية|بطاطس مهروسة
+تخطيط|عفوية
+مسبح|شاطئ
+عسل|مربى
+دراجة|حصان
+الفضاء|أعماق البحار
+رز|مكرونة
+هدية مفاجأة|هدية تختارها
+قهوة عربية|قهوة مختصة
+الرياض|جدة
+مكسرات|فشار
+آيس كريم|كيك
+سوشي|ستيك
+بيض مقلي|بيض مسلوق
+ليمون بالنعناع|موهيتو
+بطيخ|فراولة
+كاتشب|مايونيز
+أكل حار|أكل بارد
+كشتة|استراحة
+تخييم|فندق فخم
+قطار|طيارة
+أوروبا|آسيا
+جزيرة هادئة|مدينة صاخبة
+شروق|غروب
+نار الشتاء|هواء البحر
+سباحة|ركض
+نادي رياضي|مشي برا
+بادل|بولينج
+بلوت|أونو
+شطرنج|دومينو
+صيد|غوص
+رعب|كوميديا
+أنمي|مسلسلات
+بودكاست|موسيقى
+سناب|تيك توك
+يوتيوب|تلفزيون
+كمبيوتر|بلايستيشن
+سماعة رأس|سماعة أذن
+الوضع الليلي|الوضع الفاتح
+رسالة صوتية|رسالة مكتوبة
+ثوب|ملابس رياضية
+ساعة كلاسيكية|ساعة ذكية
+عطر|بخور
+جزمة رياضية|صندل
+نظارة شمسية|قبعة
+رياضيات|لغة عربية
+طبيب|مهندس
+وظيفة|مشروع خاص
+دوام من البيت|دوام من المكتب
+راتب أعلى|إجازة أطول
+الذكاء|الحظ
+الشجاعة|الحكمة
+صديق واحد مقرب|أصدقاء كثير
+عزيمة كبيرة|جلسة صغيرة
+تتكلم كل اللغات|تعزف كل الآلات
+تقرأ المستقبل|تغيّر الماضي
+تطير|تتنفس تحت الماء
+تنتقل بلمحة|تختفي وقت ما تبي
+عالم بلا إنترنت|عالم بلا سيارات
+تعيش بلا جوال|تعيش بلا قهوة
+ديناصورات|فضائيين
+أسد|صقر
+جمل|خيل
+ببغاء|سمكة`.split("\n").map(s=>s.split("|"));
+const $=document.getElementById("app");
+let db,me,code,room,players={},unsub=[],deadline=0,seen="",busy=false,name="";
+try{name=localStorage.getItem("tn")||""}catch(e){}
+
+function el(t,txt,cls,fn){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+const add=(...a)=>a.forEach(x=>$.appendChild(x));
+const fail=()=>alertBox("تعذّر الحفظ. تأكد من تسجيل دخولك وأن لديك صلاحية التفاعل مع اللعبة.");
+function alertBox(m){let b=document.getElementById("err");if(!b){b=el("p");b.id="err";b.className="card";$.after(b)}b.textContent=m}
+const R=()=>db.doc("rooms/"+code);
+const P=id=>db.doc("rooms/"+code+"/players/"+id);
+const key=()=>room.game+"-"+room.round;
+const alive=()=>(room.ids||[]).filter(i=>!(room.out||[]).includes(i));
+const pname=i=>players[i]?.name||"لاعب";
+
+function home(msg){
+  $.textContent="";
+  const n=el("input");n.placeholder="اسمك";n.maxLength=20;n.value=name;
+  const c=el("input");c.placeholder="رمز الغرفة";c.inputMode="numeric";c.maxLength=4;
+  const go=async create=>{
+    name=n.value.trim();if(!name)return alertBox("اكتب اسمك أولاً");
+    try{localStorage.setItem("tn",name)}catch(e){}
+    try{
+      if(create){code=String(1000+Math.floor(Math.random()*9000));
+        const s=await R().get();if(s.exists)return alertBox("أعد المحاولة");
+        await R().set({host:me,status:"lobby",game:1,round:0,ids:[],out:[],max:25,sec:40,order:[]});
+      }else{
+        code=c.value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+        if(!/^\d{4}$/.test(code)||!(await R().get()).exists)return alertBox("الرمز غير صحيح");
+      }
+      await P(me).set({name});join();
+    }catch(e){fail()}
+  };
+  add(el("button","🎮 جرّب مع لاعبين آليين",null,demo),el("p",msg||"كن مع الأغلبية… أو اخرج!","mu"),n,el("button","أنشئ غرفة",null,()=>go(true)),c,el("button","ادخل الغرفة","alt",()=>go(false)));
+}
+function join(){
+  document.getElementById("err")?.remove();
+  unsub.push(R().onSnapshot(s=>{if(s.exists){room=s.data();render()}},fail));
+  unsub.push(db.collection("rooms/"+code+"/players").onSnapshot(s=>{players={};s.docs.forEach(d=>players[d.id]=d.data());render()},fail));
+}
+const upd=o=>R().update(o).catch(fail);
+function next(){
+  upd({status:"voting",round:room.round+1});
+}
+function start(max,sec){
+  const ids=Object.keys(players);
+  if(ids.length<3)return alertBox("تحتاج ٣ لاعبين على الأقل");
+  const order=Q.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  upd({status:"voting",round:1,ids,out:[],max,sec,order});
+}
+async function reveal(){
+  if(busy)return;busy=true;
+  const ids=alive(),v=i=>players[i]?.k===key()?players[i].v:null;
+  const a=ids.filter(i=>v(i)===0),b=ids.filter(i=>v(i)===1),no=ids.filter(i=>v(i)===null);
+  let gone=[];
+  if(a.length+b.length){gone=[...no];if(a.length&&b.length&&a.length!==b.length)gone.push(...(a.length<b.length?a:b))}
+  await upd({status:"reveal",out:[...(room.out||[]),...gone],last:{a,b,gone}});
+  busy=false;
+}
+function render(){
+  if(!room)return;
+  document.getElementById("err")?.remove();
+  const host=room.host===me;
+  if(room.status==="voting"&&seen!==code+key()){seen=code+key();deadline=Date.now()+room.sec*1000}
+  $.textContent="";
+  add(el("div","رمز الغرفة: "+code,"chip"));
+  const chips=(ids,cls)=>{const d=el("div");ids.forEach(i=>d.appendChild(el("span",pname(i),"chip "+(cls?cls(i):""))));return d};
+  if(room.status==="lobby"){
+    add(el("h2","اللاعبون ("+Object.keys(players).length+")"),chips(Object.keys(players)));
+    if(host){
+      const m=el("select"),s=el("select");
+      [15,25,40].forEach(x=>m.add(new Option(x+" جولة",x,x===25,x===25)));
+      [20,30,40,60].forEach(x=>s.add(new Option(x+" ثانية للتصويت",x,x===40,x===40)));
+      add(m,s,el("button","ابدأ اللعبة",null,()=>start(+m.value,+s.value)));
+    }else add(el("p","بانتظار المضيف…","mu"));
+  }else{
+    const live=alive(),playing=live.includes(me);
+    add(el("p",`الجولة ${room.round} من ${room.max} · الباقون ${live.length}`,"mu"));
+    const q=Q[room.order[(room.round-1)%Q.length]];
+    if(room.status==="voting"){
+      const t=el("div","","big");t.id="t";add(t);
+      const mine=players[me]?.k===key()?players[me].v:null;
+      q.forEach((o,i)=>{const b=el("button",o,"opt"+(i?" b":"")+(mine===i?" sel":""),()=>P(me).set({name,k:key(),v:i}).catch(fail));b.disabled=!playing||mine!==null;add(b)});
+      if(!playing)add(el("p","أنت متفرّج الآن 👀","mu"));
+      add(el("p",`صوّت ${live.filter(i=>players[i]?.k===key()).length} من ${live.length}`));
+      tick();
+    }else{
+      const l=room.last;
+      [[q[0],l.a],[q[1],l.b]].forEach(([o,ids])=>{add(el("h2",o+" — "+ids.length),chips(ids,i=>l.gone.includes(i)?"dead":""))});
+      add(el("p",l.gone.length?"خرج: "+l.gone.map(pname).join("، "):"لم يخرج أحد هذه الجولة!","big"));
+      const over=live.length<=2||room.round>=room.max;
+      if(over){
+        add(el("h2","🏆 الفائزون"),chips(live));
+        if(host)add(el("button","لعبة جديدة",null,()=>upd({status:"lobby",round:0,out:[],ids:[],game:room.game+1})));
+      }else if(host)add(el("button","الجولة التالية",null,next));
+      else add(el("p","بانتظار المضيف…","mu"));
+    }
+  }
+  if(bots)add(el("button","إنهاء التجربة","alt",quit));
+  if(!host)add(el("button","المضيف غادر؟ استلم الإدارة","alt",()=>upd({host:me})));
+}
+function tick(){
+  const t=document.getElementById("t");
+  if(!t||room.status!=="voting")return;
+  const s=Math.max(0,Math.ceil((deadline-Date.now())/1000));t.textContent=s;
+  if(room.host===me&&(s===0||alive().every(i=>players[i]?.k===key())))reveal();
+}
+let bots=null,real;
+function demo(){
+  real={db,me};const store={},subs=new Set();
+  const snap=p=>({exists:p in store,data:()=>store[p]});
+  const list=p=>({docs:Object.keys(store).filter(k=>k.startsWith(p+"/")).map(k=>({id:k.slice(p.length+1),data:()=>store[k]}))});
+  const emit=()=>setTimeout(()=>subs.forEach(f=>f()));
+  const watch=get=>cb=>{const f=()=>cb(get());subs.add(f);setTimeout(f);return()=>subs.delete(f)};
+  db={doc:p=>({set:async o=>{store[p]=o;emit()},update:async o=>{store[p]={...store[p],...o};emit()},onSnapshot:watch(()=>snap(p))}),collection:p=>({onSnapshot:watch(()=>list(p))})};
+  me="me";code="تجربة";bots=["سارة","فهد","نورة","خالد"];
+  const ids=[me];P(me).set({name:name||"أنت"});
+  bots.forEach((n,i)=>{ids.push("bot"+i);P("bot"+i).set({name:n})});
+  players=Object.fromEntries(ids.map((id,i)=>[id,{name:i?bots[i-1]:name||"أنت"}]));
+  R().set({host:me,status:"lobby",game:1,round:0,ids:[],out:[],max:15,sec:40,order:[]}).then(()=>{join();setTimeout(()=>start(15,40),50)});
+}
+function quit(){
+  unsub.forEach(f=>f&&f());unsub=[];room=null;players={};bots=null;seen="";({db,me}=real);
+  db&&me?home():offline();
+}
+function offline(){
+  $.textContent="";
+  add(el("p","للعب مع أصحابك، افتح الرابط وأنت مسجّل الدخول في Claude."),el("button","🎮 جرّب مع لاعبين آليين",null,demo));
+}
+setInterval(()=>{
+  if(!room)return;
+  if(bots&&room.status==="voting")bots.forEach((n,i)=>{const id="bot"+i;if(alive().includes(id)&&players[id]?.k!==key()&&Math.random()<.12)P(id).set({name:n,k:key(),v:Math.random()<.5?0:1})});
+  tick();
+},500);
+(async()=>{
+  try{
+    db=await window.claude?.use("db");
+    const user=await window.claude?.use("user");
+    me=user?await user.id():null;
+  }catch(e){}
+  if(!db||!me){offline();return}
+  home();
+})();
+</script>
+</body>
+</html>
